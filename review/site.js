@@ -5,7 +5,8 @@
   const root=document.documentElement, mast=$('#mast'), menu=$('#nav-sheet');
   const stage=$('.stage'), biology=$('.biology'), geology=$('.geology'), gate=$('.planet');
   const title=$('.lockup'),lower=$('.lower'),words=all('.words'), nav=all('.route a');
-  const scenes=[$('#zhurong'),$('#xinghuo'),$('#yulong')];
+  const filmSection=$('#zhurong-film');
+  const scenes=[$('#zhurong'),$('#xinghuo'),$('#xinghuo-overview')];
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const activeDialog=()=>!!$('dialog[open]');
   let calm=reduced.matches,english=false;
@@ -24,7 +25,7 @@
     english=en;
     root.lang=en?'en':'zh-CN';
     document.title=en?'Sino-Power | Advanced nuclear energy and isotope materials':zhTitle;
-    meta.content=en?'Discover the Zhurong, Xinghuo and Yulong programmes, floating nuclear power, reactor concepts and isotope materials at Sino-Power.':zhMeta;
+    meta.content=en?'Discover the Zhurong, Xinghuo and Yulong programmes, Jinwu floating nuclear power, reactor concepts and isotope materials at Sino-Power.':zhMeta;
     text.forEach(([node,zh,us])=>node.textContent=en?us:zh);
     descriptions.forEach(([node,key,zh,us])=>node.setAttribute(key,en?us:zh));
     all('.d-logo img').forEach(img=>{
@@ -33,8 +34,31 @@
       img.parentNode.setAttribute('aria-label',img.alt);
     });
     all('.leaves img').forEach((img,i)=>img.src=asset('assets/book/'+(en?'en':'zh')+'-'+['08','04','01'][i]+'.webp')+(online?'?v=3':''));
+    all('.schematic').forEach(img=>{
+      img.src=asset('assets/illustrations/'+img.dataset.art+(en?'-en':'')+'.svg');
+    });
+    all('.zoom-drawing').forEach(zoomLabel);
     motionLabel();
   }
+  function zoomLabel(btn){
+    const zoomed=btn.getAttribute('aria-pressed')==='true';
+    btn.querySelector('span').textContent=english?(zoomed?'Fit diagram':'Enlarge'):(zoomed?'适应屏幕':'放大查看');
+  }
+  all('.zoom-drawing').forEach(btn=>{
+    const area=btn.closest('figure').querySelector('.drawing');
+    const toggle=()=>{
+      const on=area.classList.toggle('zoomed');
+      btn.setAttribute('aria-pressed',String(on));zoomLabel(btn);
+      area.scrollLeft=(area.scrollWidth-area.clientWidth)*.43;
+      area.scrollTop=(area.scrollHeight-area.clientHeight)*.42;
+    };
+    btn.addEventListener('click',toggle);
+    area.addEventListener('click',toggle);
+    area.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '||(e.key==='Escape'&&area.classList.contains('zoomed'))){e.preventDefault();toggle()}
+    });
+    area.addEventListener('contextmenu',e=>e.preventDefault());
+  });
   const centreImages=all('#centre-photo img');
   const centreViews=all('.centre-gallery button');
   centreViews.forEach((button,index)=>button.addEventListener('click',()=>{
@@ -301,11 +325,19 @@
     scrollFrame=0;
     const y=window.scrollY;
     const starts=scenes.map(el=>el.offsetTop);
+    const reelTop=filmSection.offsetTop;
     const end=$('#research').offsetTop;
     const i=y<starts[0]?0:y<starts[1]?1:2;
     const a=i===0?0:starts[i-1];
     scroll=i+(y-a)/(starts[i]-a);
     if(y>starts[2])scroll=3+(y-starts[2])/h;
+    // The film fills the interval between the original two sticky chapters.
+    // Fade out the text before its chapter leaves, then bring up the next one.
+    if (i===1) {
+      const top=reelTop;
+      if (y<=top) scroll=1+.5*(y-a)/(top-a);
+      else scroll=1.5+.5*(y-top)/(starts[1]-top);
+    }
     const portal=smooth(.05,.795,scroll);
     const rock=smooth(1.24,1.72,scroll);
     const black=smooth(2.09,2.8,scroll);
@@ -330,7 +362,7 @@
     biology.style.clipPath=calm||portal>=1||portal<=0?'none':'circle('+Math.round(portal*Math.hypot(w*.51,h*.57))+'px at 50% 47%)';
     geology.style.opacity=String(rock*(1-black));
     mast.classList.toggle('beyond',scroll>.64);
-    mast.classList.toggle('fixed',y+mast.offsetHeight>=starts[2]);
+    mast.classList.toggle('fixed',y+mast.offsetHeight>=starts[2] || (y+mast.offsetHeight>reelTop && y<starts[1]));
     const at=y+h*.32;
     const navStops=[starts[0],$('#marine').offsetTop,end,$('#about').offsetTop];
     let active=navStops.findLastIndex(pos=>pos<=at);

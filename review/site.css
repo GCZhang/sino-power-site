@@ -624,3 +624,96 @@ dialog.study p.milestone{color:#eed7ac;margin-top:2em}
   #about .volume{gap:.65rem}
   .leaves{flex-basis:74px;height:55px}
 }
+
+/* Chapter media and bilingual, independently scalable project views */
+.chapter-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(22px,2.4vw,50px);margin-top:clamp(23px,3.95vh,55px)}
+.words .chapter-links .more,#marine .sea-stage .chapter-links .more{margin-top:0}
+.chapter-links .more{gap:1.15rem}
+.diagram-link,.chapter-links .watch{display:inline-flex;align-items:center;min-height:48px;gap:10px;text-decoration:none;color:var(--tone,var(--gold));white-space:nowrap;letter-spacing:.03em}
+.diagram-link svg,.chapter-links .watch svg{width:20px;height:20px}
+.diagram-link:hover,.chapter-links .watch:hover{color:#fff}
+.study .diagram-link{display:flex;width:fit-content;margin-top:1.15rem;text-decoration:none}
+#nav-sheet .watch[data-film=zhurong]{margin-right:clamp(16px,2vw,30px)}
+#nav-sheet .watch time{display:none}
+#nav-sheet .watch{gap:7px}
+#marine .sea-stage #coast-title{white-space:normal;font-size:clamp(2.6rem,4.45vw,7rem);text-wrap:balance;max-width:12em}
+#marine .sea-stage #coast-title:lang(en){font-size:clamp(2.7rem,4.35vw,6.8rem);max-width:9.7em}
+#sea-name{font-size:clamp(2.25rem,3.2vw,3.7rem);text-wrap:balance}
+.zr-reel,.overview{position:relative;isolation:isolate;background:#03090f;padding:calc(var(--bar) + 1.15rem) 0 clamp(50px,7svh,100px)}
+.zr-reel{background:radial-gradient(ellipse at 25% 44%,#1d1b1e,#04080d 68%)}
+.reel-info{width:min(calc(100% - 2 * var(--space)),1320px,131svh);margin:auto;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:.65rem}
+.reel-info h2,.overview h2{font-size:clamp(2rem,3.3vw,4.8rem);line-height:1.22;letter-spacing:.02em}
+.reel-info h2:lang(en),.overview h2:lang(en){letter-spacing:-.02em}
+#zhurong-player{margin-top:clamp(18px,3svh,38px)}
+#zhurong-player .film-footnote span{display:inline}
+.overview{background:#08141d;--tone:#f5c184}
+#jinwu-overview{background:#03111c;--tone:#8edadf}
+.overview-inner{width:min(calc(100% - 2 * var(--space)),1340px,133svh);margin-inline:auto}
+.overview-heading{display:grid;align-items:end;grid-template-columns:1.15fr 1fr;gap:4.2%;margin-bottom:clamp(25px,3.3svh,42px)}
+.overview-heading h2{margin-top:.8rem;font-size:clamp(2.1rem,3.1vw,4.8rem);text-wrap:balance}
+.overview-heading>p{font-size:clamp(1rem,1.075vw,1.25rem);line-height:1.8;color:#d1dddf;text-wrap:pretty}
+.overview-heading>p:lang(en){line-height:1.52}
+.overview figure{min-width:0}
+.drawing{position:relative;overflow:hidden;aspect-ratio:1200/680;outline:1px solid #8fa9b72e;cursor:zoom-in;-webkit-touch-callout:none;scrollbar-width:thin;scrollbar-color:#617887 #0d2130}
+.drawing:focus-visible{outline:2px solid var(--tone);outline-offset:4px}
+.drawing.zoomed{overflow:auto;cursor:zoom-out;overscroll-behavior:contain}
+.drawing.zoomed img{width:max(156%,910px);max-width:none}
+.drawing img{user-select:none;width:100%;height:auto}
+.overview figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#adc0c8;font-size:.92rem;margin-top:.6rem}
+.zoom-drawing{min-height:44px;display:inline-flex;align-items:center;gap:.5em;color:var(--tone);font-size:1rem}
+.zoom-drawing svg{width:1.12em}
+.zoom-drawing[aria-pressed=true] .zoom-plus{display:none}
+@media(max-width:1080px){
+ .chapter-links{gap:6px 18px}
+ .chapter-links .watch time{display:none}
+ .overview-heading h2{font-size:clamp(1.88rem,3.25vw,2.6rem)}
+ #marine .sea-stage #coast-title,#marine .sea-stage #coast-title:lang(en){font-size:clamp(2.05rem,4.3vw,3rem)}
+}
+@media(max-width:840px),(max-aspect-ratio:4/5){
+ .overview-heading{display:block}
+ .overview-heading>p{margin-top:1.12rem}
+ .reel-info{align-items:start;flex-direction:column}
+ .overview figcaption,.zoom-drawing{font-size:.875rem}
+ .chapter-links{margin-top:20px;gap:.36rem 1.3rem}
+ .chapter-links .more,.chapter-links .diagram-link,.chapter-links .watch{font-size:.94rem;gap:.52rem}
+ #marine .sea-stage #coast-title,#marine .sea-stage #coast-title:lang(en){font-size:clamp(1.95rem,8vw,3.7rem)}
+ .overview-inner{width:calc(100% - 2 * var(--space))}
+ .overview figure{margin-inline:calc(var(--space)*-.58)}
+ .overview figcaption{padding-inline:calc(var(--space)*.58)}
+ .drawing.zoomed{aspect-ratio:1/1.05;max-height:61svh}
+ .drawing.zoomed img{width:max(165%,770px)}
+}
+@media(max-width:540px){
+ .overview,.zr-reel{padding-bottom:44px}
+ #nav-sheet .watch,#nav-sheet .menu-book{font-size:.86rem!important;margin-right:.72rem!important;gap:.32rem}
+ #nav-sheet .watch svg{width:15px}
+ .overview figcaption{gap:.35rem;flex-wrap:wrap}
+ .overview-heading>p{line-height:1.72}
+}
+@media(max-width:380px){
+ .chapter-links{gap:.2rem .83rem}
+ .chapter-links .more,.chapter-links .diagram-link,.chapter-links .watch{font-size:.88rem}
+ .chapter-links .more svg{width:15px}
+ #nav-sheet .watch,#nav-sheet .menu-book{display:flex}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .overview-inner,.reel-info{width:calc(100% - 2 * var(--space))}
+ .overview-heading{display:block}
+ .chapter-links{margin-top:.55rem}
+ .chapter-links .more,.chapter-links .diagram-link,.chapter-links .watch{font-size:.875rem;gap:.5rem}
+ #marine .sea-stage #coast-title,#marine .sea-stage #coast-title:lang(en){font-size:2rem}
+}
+/* Keep the full project name together on line breaks and narrow screens. */
+#marine .sea-stage #coast-title:lang(zh){font-size:clamp(1.8rem,3.12vw,5rem);white-space:nowrap}
+#jinwu-title:lang(zh){font-size:clamp(1.75rem,2.93vw,4.8rem);white-space:nowrap}
+#sea-name:lang(zh){font-size:clamp(1.6rem,min(7vw,4vw + .8rem),3.35rem);word-break:keep-all}
+@media(max-width:950px){
+  #marine .sea-stage #coast-title:lang(zh){font-size:min(4.34vw,2.9rem)}
+  #jinwu-title:lang(zh){font-size:min(6.2vw,2.8rem)}
+}
+@media(max-width:680px) and (orientation:portrait), (max-aspect-ratio:4/5){
+  #marine .sea-stage #coast-title:lang(zh),#jinwu-title:lang(zh){font-size:min(7.7vw,3rem)}
+}
+@media(max-width:520px) {
+  #nav-sheet .menu-book,#nav-sheet .watch{display:flex;min-height:40px}
+}

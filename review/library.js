@@ -9,7 +9,7 @@
       language: '画册语言', previous: '上一页', next: '下一页', page: '选择页码',
       zoom: '放大阅读', fit: '适应屏幕', loading: '正在载入画册…',
       missing: '此页暂时无法显示，请重试。', retry: '重新载入',
-      titles: ['封面', '关于正昕与金潮', '核素材料', '祝融堆', '星火堆', '玉龙堆', '前沿研究', '海上浮动核能', '海湾地区的电与水', '联系我们'],
+      titles: ['封面', '关于正昕与金潮', '核素材料', '祝融堆', '星火堆', '玉龙堆', '前沿研究', '金乌堆 · 海上浮动核能', '海湾地区的电与水', '联系我们'],
       descriptions: [
         '正昕实验室与金潮核能。核医疗、工业供热、海上能源与空间核动力。',
         '正昕实验室位于深圳，金潮核能总部位于上海。双方共同开展先进反应堆设计和关键核素材料研发。金潮核能与中国核动力研究设计院开展技术合作。先进核能技术全国重点实验室联合创新中心已正式挂牌。',
@@ -18,7 +18,7 @@
         '星火堆研究在油藏附近利用核热产生蒸汽，服务稠油热采。项目团队已与吐哈油田签署合作协议。',
         '玉龙-100 是近地轨道空间核电推进平台的初步设计。',
         '熔盐高温堆面向工业供热，正昕高通量研究堆面向同位素制备和材料研究。',
-        '海上浮动核能可服务海岛、海上设施和沿海淡化厂。方案评估需考虑用电需求、海况与港口条件。',
+        '金乌堆是面向海岛、海上设施和沿海淡化厂的浮动核能方案。方案评估需考虑用电需求、海况与港口条件。',
         '金潮核能希望与阿联酋伙伴探讨海上油气、海岛供能和海水淡化三类应用。',
         '正昕实验室位于深圳市宝安区新安街道兴东社区雪花路 5 号润智研发中心 2 栋 1401。金潮核能上海总部位于虹口区东大名路558号15层05B单元。商务与科研交流邮箱 guangchun.zhang@jcnuclear.com。'
       ]
@@ -28,7 +28,7 @@
       language: 'Brochure language', previous: 'Previous', next: 'Next', page: 'Select page',
       zoom: 'Zoom in', fit: 'Fit to screen', loading: 'Loading page…',
       missing: 'This page could not load. Please try again.', retry: 'Retry',
-      titles: ['Cover', 'About Sino-Power', 'Isotope materials', 'Zhurong', 'Xinghuo', 'Yulong', 'Further research', 'Floating nuclear power', 'Power and water in the Gulf', 'Contact'],
+      titles: ['Cover', 'About Sino-Power', 'Isotope materials', 'Zhurong', 'Xinghuo', 'Yulong', 'Further research', 'Jinwu · Floating nuclear power', 'Power and water in the Gulf', 'Contact'],
       descriptions: [
         'Sino-Power. Advanced nuclear energy for medicine, industry, marine power and space.',
         'Based in Shanghai, Sino-Power develops advanced reactor concepts and isotope materials with engineering and project partners. Sino-Power works with the Nuclear Power Institute of China. The State Key Laboratory of Advanced Nuclear Energy Technology and its partners have established a joint innovation centre.',
@@ -37,7 +37,7 @@
         'The Xinghuo project studies nuclear heat for heavy oil recovery in cooperation with Tuha Oilfield.',
         'Yulong-100 is a preliminary design for nuclear electric propulsion in orbit.',
         'Our high-temperature reactor studies focus on industrial heat. The proposed high-flux research reactor would support isotope production and materials testing.',
-        'We are exploring floating nuclear power for coastal and offshore users. Local power demand, sea conditions and port facilities would guide the assessment.',
+        'Jinwu is a floating nuclear power concept for coastal and offshore users. Local power demand, sea conditions and port facilities would guide the assessment.',
         'Potential areas for collaboration with UAE partners include offshore operations, island electricity and desalination.',
         'Email guangchun.zhang@jcnuclear.com. Headquarters at Unit 05B, 15F, 558 East Daming Road, Hongkou District, Shanghai, China.'
       ]
