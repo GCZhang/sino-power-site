@@ -32,7 +32,7 @@
       img.alt=en?'SINO-POWER':'金潮核能 SINO-POWER';
       img.parentNode.setAttribute('aria-label',img.alt);
     });
-    all('.leaves img').forEach((img,i)=>img.src=asset('assets/book/'+(en?'en':'zh')+'-'+['08','04','01'][i]+'.webp')+(!en && online?'?v=zh2':''));
+    all('.leaves img').forEach((img,i)=>img.src=asset('assets/book/'+(en?'en':'zh')+'-'+['08','04','01'][i]+'.webp')+(online?'?v=3':''));
     motionLabel();
   }
   let messageTimer;

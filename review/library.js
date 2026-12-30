@@ -16,9 +16,9 @@
         '新疆石河子的锂同位素材料中试项目，湖北宜昌的硼材料项目。',
         '祝融堆是湖南衡阳规划中的多功能科研实验堆，拟为硼中子俘获治疗研究提供中子源。2026 年 12 月，团队完成项目申请报告初稿。',
         '星火堆研究在油藏附近利用核热产生蒸汽，服务稠油热采。项目团队已与吐哈油田签署合作协议。',
-        '玉龙-100 是近地轨道空间核电推进平台的初步设计。影片中，推进器尾焰化作玉龙。',
+        '玉龙-100 是近地轨道空间核电推进平台的初步设计。',
         '熔盐高温堆面向工业供热，正昕高通量研究堆面向同位素制备和材料研究。',
-        '浮动核动力平台以中广核华鲲一号技术为基础，计划根据海洋环境、岸基条件和用电需求优化。',
+        '海上浮动核能可服务海岛、海上设施和沿海淡化厂。方案评估需考虑用电需求、海况与港口条件。',
         '金潮核能希望与阿联酋伙伴探讨海上油气、海岛供能和海水淡化三类应用。',
         '正昕实验室位于深圳市宝安区新安街道兴东社区雪花路 5 号润智研发中心 2 栋 1401。金潮核能上海总部位于虹口区东大名路558号15层05B单元。商务与科研交流邮箱 guangchun.zhang@jcnuclear.com。'
       ]
@@ -35,9 +35,9 @@
         'Lithium isotope materials in Shihezi, Xinjiang, and boron isotope materials in Yichang, Hubei.',
         'The proposed Zhurong research reactor in Hengyang would provide neutrons for boron neutron capture therapy research.',
         'The Xinghuo project studies nuclear heat for heavy oil recovery in cooperation with Tuha Oilfield.',
-        'Yulong-100 is a preliminary design for nuclear electric propulsion in orbit. The film shows the plume becoming a jade dragon.',
+        'Yulong-100 is a preliminary design for nuclear electric propulsion in orbit.',
         'Our high-temperature reactor studies focus on industrial heat. The proposed high-flux research reactor would support isotope production and materials testing.',
-        'We plan to build on CGN’s Huakun One technology and adapt a floating nuclear platform to local marine conditions, shore facilities and customer demand.',
+        'We are exploring floating nuclear power for coastal and offshore users. Local power demand, sea conditions and port facilities would guide the assessment.',
         'Potential areas for collaboration with UAE partners include offshore operations, island electricity and desalination.',
         'Email guangchun.zhang@jcnuclear.com. Headquarters at Unit 05B, 15F, 558 East Daming Road, Hongkou District, Shanghai, China.'
       ]
@@ -142,7 +142,7 @@
     };
     stage.append(pic);
     pic.src = asset('assets/book/' + edition + '-' + pad(number) + '.webp') +
-      (edition === 'zh' && !window.filmAssets ? '?v=zh2' : '');
+      (!window.filmAssets ? '?v=3' : '');
   }
 
   function changeEdition(key) {

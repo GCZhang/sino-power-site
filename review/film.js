@@ -4,10 +4,10 @@
   const asset = key => window.filmAssets?.[key] || key;
   const english = () => document.documentElement.lang.startsWith('en');
   const chapters = [
-    [0, '玉龙出场', 'The dragon'],
+    [0, '玉龙概览', 'Overview'],
     [21, '空间电源', 'Space power'],
     [51.67, '推进点火', 'Ignition'],
-    [69, '尾焰化龙', 'Dragon in orbit']
+    [69, '在轨飞行', 'In orbit']
   ];
   let panel = document.getElementById('film');
   // Archived designs share this player and reveal it in the page on first use.
@@ -40,7 +40,7 @@
   subtitles.kind = 'subtitles';
   subtitles.label = 'English';
   subtitles.srclang = 'en';
-  subtitles.src = asset('assets/yulong-en.vtt');
+  subtitles.src = asset('assets/yulong-en.vtt') + (window.filmAssets ? '' : '?v=3');
   video.append(subtitles);
   let hls, pendingTime, started = false, failed = false, ended = false;
   const playlist = 'assets/film/yulong-v7.m3u8';
