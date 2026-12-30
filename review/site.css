@@ -349,18 +349,27 @@ dialog.study p.milestone{color:#eed7ac;margin-top:2em}
 #about .label{color:var(--tone);letter-spacing:.22em}
 #about p:not(.label){line-height:1.85;font-size:clamp(1rem,1.12vw,1.25rem)}
 #about p:first-child:not(.label){font-size:clamp(1.3rem,1.68vw,2rem)}
-#about .more{margin-top:25px;color:var(--tone);border-color:#469289;gap:22px}
-#about .more:hover svg{transform:none}
-.volume{color:#172635;text-align:left;width:100%;overflow:hidden}
-.leaves{position:relative;display:block;isolation:isolate;aspect-ratio:1.16;background:linear-gradient(129deg,#d9dedb,#e8eae5);overflow:hidden}
-.leaves img{position:absolute;display:block;width:77%;height:auto;object-fit:contain;aspect-ratio:16/9;border-radius:1px;transition:transform .65s cubic-bezier(.24,.68,.29,1);box-shadow:0 16px 35px -9px #06192966}
-.paper-a{left:9%;top:10%;transform:rotate(-7deg)}
-.paper-b{left:15%;top:23%;transform:rotate(6deg)}
-.paper-c{left:11%;top:36%;transform:rotate(-3deg);border-bottom:3px double #9ba7a6}
-.volume:is(:hover,:focus-visible) .paper-a{transform:translateY(-5%) rotate(-8deg)}
-.volume:is(:hover,:focus-visible) .paper-b{transform:translateX(3%) rotate(7deg)}
-.volume:is(:hover,:focus-visible) .paper-c{transform:translateY(7%) rotate(-1deg)}
-.volume-mark{display:flex;justify-content:space-between;gap:15px;margin-top:16px;color:#44545c;font-size:.92rem}
+#about .volume{display:flex;align-items:center;gap:1rem;margin-top:1.7rem;padding:.4rem 0;text-align:left;color:var(--tone)}
+.leaves{display:block;position:relative;flex:0 0 92px;height:68px}
+.leaves img{position:absolute;width:83%;height:auto;aspect-ratio:16/9;box-shadow:0 3px 10px #0003;transition:transform .35s}
+.paper-a{left:4%;top:4%;transform:rotate(-7deg)}
+.paper-b{left:13%;top:15%;transform:rotate(6deg)}
+.paper-c{left:6%;top:31%;transform:rotate(-3deg)}
+.volume:is(:hover,:focus-visible) .paper-a{transform:translateY(-6%) rotate(-10deg)}
+.volume:is(:hover,:focus-visible) .paper-b{transform:translateX(4%) rotate(10deg)}
+.volume:is(:hover,:focus-visible) .paper-c{transform:translateY(6%) rotate(-3deg)}
+.volume-mark{display:grid;gap:.15rem;font-size:1rem}
+.volume-mark small{color:#566b70;font-size:.875rem}
+.volume svg{width:1.32rem;flex:none}
+.centre-gallery{min-width:0}
+.centre-photo{overflow:hidden;aspect-ratio:4/3;background:#e3dfd8}
+.centre-photo img{width:100%;height:100%;object-fit:cover}
+.centre-photo img:first-child{transform:scale(1.56);transform-origin:54% 46%}
+#about .centre-gallery figcaption{display:flex;justify-content:space-between;align-items:center;font-size:1rem;color:#203f45;margin-top:.65rem;line-height:1.45;gap:.7rem;letter-spacing:0}
+.centre-gallery [role=group]{display:flex;gap:1.3rem;align-items:center}
+.centre-gallery button{min-width:44px;min-height:44px;white-space:nowrap;font-size:.9375rem;color:#53666d}
+.centre-gallery button:is([aria-pressed=true],:hover){color:var(--tone);text-decoration:underline;text-underline-offset:.5rem;text-decoration-thickness:1.5px}
+#about button:focus-visible{outline-color:var(--tone)}
 :lang(en) .route{gap:clamp(21px,2.8vw,53px)}
 @media(max-width:1080px){
  .sea-stage{width:51%}
@@ -382,10 +391,6 @@ dialog.study p.milestone{color:#eed7ac;margin-top:2em}
  .lab-list h3 button{padding-block:19px}
  :lang(en) .lab-list h3{font-size:1.5rem}
  #about{grid-template-columns:1fr}
- .leaves{aspect-ratio:1.65}
- .leaves img{width:59%}
- .paper-a{left:12%}.paper-b{left:26%}.paper-c{left:18%}
- .volume{margin-top:23px}
 }
 @media(max-width:680px),(max-aspect-ratio:4/5){
  #directory span{display:none}
@@ -433,10 +438,6 @@ dialog.study p.milestone{color:#eed7ac;margin-top:2em}
  .lab-title>p,.lab-list article p{line-height:1.74}
  .lab-list article p{padding-right:0}
  #about{gap:18px}
- .leaves{aspect-ratio:1.2}
- .leaves img{width:75%}
- .paper-a{left:10%}.paper-b{left:15%}.paper-c{left:12%}
- .volume-mark{font-size:.855rem}
 }
 @media(max-width:375px){
  .book-open{gap:7px;font-size:.86rem}.teaser .preview{width:70px}
@@ -601,4 +602,25 @@ dialog.study p.milestone{color:#eed7ac;margin-top:2em}
 @media(max-width:350px){
  .contact-mail{gap:0;max-width:calc(100% + .65rem);margin-inline-end:-.65rem}
  .contact-mail a{letter-spacing:-.022em}
+}
+
+@media(max-width:950px){
+  #about{gap:1.35rem}
+  #about .about-story,#about .about-story>div:last-child{display:contents}
+  #about .about-story>div:last-child>p:not(.label){margin:0}
+  #about .centre-gallery{grid-row:5}
+  #about .volume{grid-row:6;margin-top:0;justify-self:start}
+  .centre-photo{aspect-ratio:1.65}
+  .centre-gallery [role=group]{gap:.8rem}
+}
+@media(max-width:520px){
+  #about{gap:1.05rem}
+  #about .centre-gallery figcaption{margin-top:.25rem;font-size:.9375rem}
+  .centre-photo{aspect-ratio:4/3}
+  .centre-gallery button{font-size:.875rem}
+  .centre-photo img:first-child{transform:scale(1.85)}
+}
+@media(max-width:375px){
+  #about .volume{gap:.65rem}
+  .leaves{flex-basis:74px;height:55px}
 }

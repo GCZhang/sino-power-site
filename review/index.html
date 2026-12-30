@@ -9,13 +9,13 @@
 <meta name="description" content="正昕实验室与金潮核能 · 探索核医疗研究、深地核热、空间核电源与海上浮动核能，了解锂和硼同位素材料研发。">
 <title>正昕实验室与金潮核能 | 先进核能与核素材料</title>
 <link rel="icon" href="assets/emblem.png">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=4">
 <link rel="stylesheet" href="film.css">
 <link rel="stylesheet" href="library.css">
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 <script src="vendor/hls.light-1.7.5.min.js" defer></script>
 <script src="film.js?v=3" defer></script>
-<script src="library.js?v=3" defer></script>
+<script src="library.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#zhurong" data-en="Explore the reactors">浏览反应堆项目</a>
@@ -182,14 +182,27 @@
       <div>
         <p data-en="What should a reactor do for the people who use it?">用户需要什么样的反应堆？</p>
         <p data-en="Based in Shanghai, Sino-Power develops advanced reactor concepts and isotope materials. We work with medical researchers, industrial operators and engineering teams to define the requirements for each project.">正昕实验室与金潮核能共同研发先进反应堆与关键核素材料。我们与医学研究人员、工业用户和工程团队一起确定反应堆的设计需求。</p>
-        <p data-en="In September 2026, we signed a three-year agreement with the Nuclear Power Institute of China on technical consulting and joint research.">2026 年 9 月，金潮核能与中国核动力研究设计院签订为期三年的先进核能技术咨询与联合创新服务合同。</p>
-        <button data-book class="more"><span data-en="Read our company profile">在线阅读画册</span><svg aria-hidden="true"><use href="#pages"/></svg></button>
+        <p data-en="Sino-Power works with the Nuclear Power Institute of China on technical consulting and joint research. The State Key Laboratory of Advanced Nuclear Energy Technology and its partners have established a joint innovation centre.">金潮核能与中国核动力研究设计院开展技术咨询与联合研究。我们参与共建的先进核能技术全国重点实验室联合创新中心已正式挂牌。</p>
+        <button class="volume" type="button" data-book aria-label="打开正昕与金潮画册" data-name="Open the company profile">
+          <span class="leaves"><img draggable="false" loading="lazy" class="paper-a" src="assets/book/zh-08.webp?v=3" alt=""><img draggable="false" loading="lazy" class="paper-b" src="assets/book/zh-04.webp?v=3" alt=""><img draggable="false" loading="lazy" class="paper-c" src="assets/book/zh-01.webp?v=3" alt=""></span>
+          <span class="volume-mark"><span data-en="Read our company profile">在线阅读画册</span><small data-en="10 pages">共 10 页</small></span>
+          <svg aria-hidden="true"><use href="#pages"/></svg>
+        </button>
       </div>
     </div>
-    <button class="volume" data-book aria-label="打开正昕与金潮画册" data-name="Open the company profile">
-      <span class="leaves"><img draggable="false" loading="lazy" class="paper-a" src="assets/book/zh-08.webp?v=3" alt=""><img draggable="false" loading="lazy" class="paper-b" src="assets/book/zh-04.webp?v=3" alt=""><img draggable="false" loading="lazy" class="paper-c" src="assets/book/zh-01.webp?v=3" alt=""></span>
-      <span class="volume-mark"><span data-en="Company profile">正昕实验室与金潮核能</span><span data-en="10 pages">共 10 页</span></span>
-    </button>
+    <figure class="centre-gallery" aria-label="联合创新中心现场照片" data-name="Joint innovation centre photos">
+      <div class="centre-photo" id="centre-photo">
+        <img loading="lazy" decoding="async" width="1800" height="1350" src="assets/centre-plaque.webp" alt="先进核能技术全国重点实验室联合创新中心的金色牌匾" data-alt="Joint innovation centre plaque at the State Key Laboratory of Advanced Nuclear Energy Technology">
+        <img hidden loading="lazy" decoding="async" width="1800" height="1350" src="assets/centre-lobby.webp" alt="大厅木饰面墙上悬挂着联合创新中心牌匾" data-alt="The plaque mounted on the wall of the centre’s lobby">
+      </div>
+      <figcaption>
+        <span data-en="Joint innovation centre">联合创新中心</span>
+        <div role="group" aria-label="切换照片" data-name="Select a view">
+          <button type="button" aria-pressed="true" aria-controls="centre-photo" data-en="Plaque">牌匾</button>
+          <button type="button" aria-pressed="false" aria-controls="centre-photo" data-en="Lobby">大厅全景</button>
+        </div>
+      </figcaption>
+    </figure>
   </section>
 </main>
 <footer id="contact">

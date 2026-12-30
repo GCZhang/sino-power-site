@@ -35,6 +35,14 @@
     all('.leaves img').forEach((img,i)=>img.src=asset('assets/book/'+(en?'en':'zh')+'-'+['08','04','01'][i]+'.webp')+(online?'?v=3':''));
     motionLabel();
   }
+  const centreImages=all('#centre-photo img');
+  const centreViews=all('.centre-gallery button');
+  centreViews.forEach((button,index)=>button.addEventListener('click',()=>{
+    centreViews.forEach((view,i)=>{
+      view.setAttribute('aria-pressed',String(i===index));
+      centreImages[i].hidden=i!==index;
+    });
+  }));
   let messageTimer;
   const requested=new URLSearchParams(location.search).get('lang');
   language(requested==='en');

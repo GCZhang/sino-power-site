@@ -12,7 +12,7 @@
       titles: ['封面', '关于正昕与金潮', '核素材料', '祝融堆', '星火堆', '玉龙堆', '前沿研究', '海上浮动核能', '海湾地区的电与水', '联系我们'],
       descriptions: [
         '正昕实验室与金潮核能。核医疗、工业供热、海上能源与空间核动力。',
-        '正昕实验室位于深圳，金潮核能总部位于上海。双方共同开展先进反应堆设计和关键核素材料研发。',
+        '正昕实验室位于深圳，金潮核能总部位于上海。双方共同开展先进反应堆设计和关键核素材料研发。金潮核能与中国核动力研究设计院开展技术合作。先进核能技术全国重点实验室联合创新中心已正式挂牌。',
         '新疆石河子的锂同位素材料中试项目，湖北宜昌的硼材料项目。',
         '祝融堆是湖南衡阳规划中的多功能科研实验堆，拟为硼中子俘获治疗研究提供中子源。2026 年 12 月，团队完成项目申请报告初稿。',
         '星火堆研究在油藏附近利用核热产生蒸汽，服务稠油热采。项目团队已与吐哈油田签署合作协议。',
@@ -31,7 +31,7 @@
       titles: ['Cover', 'About Sino-Power', 'Isotope materials', 'Zhurong', 'Xinghuo', 'Yulong', 'Further research', 'Floating nuclear power', 'Power and water in the Gulf', 'Contact'],
       descriptions: [
         'Sino-Power. Advanced nuclear energy for medicine, industry, marine power and space.',
-        'Based in Shanghai, Sino-Power develops advanced reactor concepts and isotope materials with engineering and project partners.',
+        'Based in Shanghai, Sino-Power develops advanced reactor concepts and isotope materials with engineering and project partners. Sino-Power works with the Nuclear Power Institute of China. The State Key Laboratory of Advanced Nuclear Energy Technology and its partners have established a joint innovation centre.',
         'Lithium isotope materials in Shihezi, Xinjiang, and boron isotope materials in Yichang, Hubei.',
         'The proposed Zhurong research reactor in Hengyang would provide neutrons for boron neutron capture therapy research.',
         'The Xinghuo project studies nuclear heat for heavy oil recovery in cooperation with Tuha Oilfield.',
@@ -142,7 +142,7 @@
     };
     stage.append(pic);
     pic.src = asset('assets/book/' + edition + '-' + pad(number) + '.webp') +
-      (!window.filmAssets ? '?v=3' : '');
+      (!window.filmAssets ? (number === 2 ? '?v=4' : '?v=3') : '');
   }
 
   function changeEdition(key) {
