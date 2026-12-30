@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en'</script>
+<meta name="theme-color" content="#030608">
+<meta name="description" content="正昕实验室与金潮核能 · 探索核医疗研究、深地核热、空间核电源与海上浮动核能，了解锂和硼同位素材料研发。">
+<title>正昕实验室与金潮核能 | 先进核能与核素材料</title>
+<link rel="icon" href="assets/emblem.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="film.css">
+<link rel="stylesheet" href="library.css">
+<script src="site.js" defer></script>
+<script src="vendor/hls.light-1.7.5.min.js" defer></script>
+<script src="film.js" defer></script>
+<script src="library.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#zhurong" data-en="Explore the reactors">浏览反应堆项目</a>
+<svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="M6.5 3.6 20 12 6.5 20.4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.35"/><ellipse cx="12" cy="12" rx="4.2" ry="9.35"/><path d="M2.8 12h18.4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6C9.4 4 5.5 3.5 1.8 4.4v15c3.7-.9 7.6-.4 10.2 1.4 2.6-1.8 6.5-2.3 10.2-1.4v-15C18.5 3.5 14.6 4 12 6v14.8Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+</svg>
+<header id="mast">
+  <div class="mast-brands">
+    <a class="mast-lab" href="#about" aria-label="关于正昕与金潮" data-zh-only><img src="assets/dasic-lab-white.svg" width="1313" height="418" alt="正昕实验室 DASIC LAB"></a>
+    <a href="#home" class="d-logo" aria-label="金潮核能 SINO-POWER"><img src="assets/logo_white.png" width="900" height="332" alt="金潮核能 SINO-POWER"></a>
+  </div>
+  <nav class="route" aria-label="主导航" data-name="Main navigation">
+    <a href="#zhurong" data-en="Projects">重点项目</a>
+    <a href="#marine" data-en="Marine power">海上核能</a>
+    <a href="#research" data-en="Research">技术研究</a>
+    <a href="#about" data-en="About us">关于正昕与金潮</a>
+  </nav>
+  <div class="commands">
+    <button id="lang" aria-label="Switch to English" data-name="切换到中文"><svg aria-hidden="true"><use href="#globe"/></svg><span data-en="中文">EN</span></button>
+    <button id="directory" aria-label="打开菜单" data-name="Open menu" aria-haspopup="dialog" aria-controls="nav-sheet"><span data-en="Menu">菜单</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<main>
+  <div id="passage">
+    <div class="stage" aria-hidden="true">
+      <div class="planet"><img src="assets/gate.webp" width="1774" height="887" fetchpriority="high" alt=""></div>
+      <div class="biology"><img src="assets/cell.webp" width="1728" height="912" alt=""></div>
+      <div class="geology"><img src="assets/strata.webp" width="1750" height="900" fetchpriority="low" alt=""></div>
+      <canvas id="dust"></canvas>
+    </div>
+    <section id="home" aria-labelledby="overture">
+      <div class="lockup">
+        <p class="label">Advanced nuclear energy</p>
+        <h1 id="overture"><a href="#zhurong" data-name="From cells · Zhurong" data-en="From cells" aria-label="从生命 · 祝融堆">从生命</a><i data-en="">，</i><a href="#xinghuo" data-name="To strata · Xinghuo" data-en="to strata" aria-label="到深地 · 星火堆">到深地</a><i data-en="">，</i><a href="#yulong" data-name="To the stars · Yulong" data-en="to the stars" aria-label="到星辰 · 玉龙堆">到星辰</a><i data-en=".">。</i></h1>
+      </div>
+      <div class="lower">
+        <button class="book-open" data-book><svg aria-hidden="true"><use href="#pages"/></svg><span data-en="Company profile">公司画册</span></button>
+        <a href="#zhurong" class="explore"><i aria-hidden="true"></i><span data-en="Explore">向下探索</span></a>
+        <button class="teaser" data-film>
+          <span class="trailer-title"><strong data-en="Yulong-100">玉龙-100</strong><small><span data-en="Watch the film">观看影片</span><time datetime="PT1M25S">01:25</time></small></span>
+          <span class="preview"><img src="assets/flight-poster.webp" width="1920" height="816" alt=""><i><svg aria-hidden="true"><use href="#triangle"/></svg></i></span>
+        </button>
+      </div>
+    </section>
+    <section id="zhurong" class="chapter" aria-labelledby="life-title">
+      <div class="words">
+        <p class="label"><span data-en="Life">生命</span><b></b><span data-en="Nuclear medicine">Life</span></p>
+        <h2 id="life-title" data-en="Zhurong">祝融堆</h2>
+        <p class="line" data-en="What can a beam of neutrons do for medicine?">一束中子，能为医学带来什么？</p>
+        <p class="copy" data-en="The proposed Zhurong research reactor in Hengyang would supply neutrons for studies of boron neutron capture therapy (BNCT).">祝融堆是湖南衡阳规划中的多功能科研实验堆，拟为硼中子俘获治疗（BNCT）研究提供中子源。</p>
+        <button class="more" data-detail="zr" aria-haspopup="dialog"><span data-en="Explore Zhurong">了解祝融堆</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+    </section>
+    <section id="xinghuo" class="chapter" aria-labelledby="earth-title">
+      <div class="words">
+        <p class="label"><span data-en="Deep Earth">深地</span><b></b><span data-en="Industrial heat">Deep Earth</span></p>
+        <h2 id="earth-title" data-en="Xinghuo">星火堆</h2>
+        <p class="line" data-en="Heat, closer to the reservoir.">把热源带到油藏附近。</p>
+        <p class="copy" data-en="Heating heavy oil helps it flow. Xinghuo explores whether generating steam closer to the reservoir could reduce heat lost on the way down.">稠油遇热，黏度降低，更容易流动。星火堆探索利用深地核热，在靠近油藏的地方为稠油热采提供蒸汽。</p>
+        <button class="more" data-detail="xh" aria-haspopup="dialog"><span data-en="Explore Xinghuo">了解星火堆</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+    </section>
+  </div>
+  <section id="yulong" aria-labelledby="orbit-title">
+    <div class="orbit-head">
+      <div>
+        <p class="label"><span data-en="Space">星辰</span><b></b><span data-en="Electric propulsion">The stars</span></p>
+        <h2 id="orbit-title" data-en="Yulong">玉龙堆</h2>
+      </div>
+      <div class="orbit-info">
+        <p class="line" data-en="A power plant in orbit.">让航天器自带一座电站。</p>
+        <p class="copy" data-en="Yulong-100 is a preliminary design for a nuclear electric propulsion platform in low Earth orbit. One power source would serve both onboard equipment and electric thrusters.">玉龙-100 是面向近地轨道的空间核电推进平台初步设计。方案以同一套核电源为航天器设备和电推进系统供电。</p>
+      </div>
+    </div>
+    <div class="inline-film" id="film" role="region" aria-label="玉龙-100 概念影片" data-name="Yulong-100 concept film"></div>
+    <div class="orbit-foot">
+      <button class="more" data-detail="yl" aria-haspopup="dialog"><span data-en="Explore Yulong">了解玉龙堆</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+  </section>
+  <section id="marine" aria-label="海上核能" data-name="Marine energy">
+    <div class="seascape" aria-hidden="true">
+      <img loading="lazy" src="assets/cover.webp" class="is-on" alt="">
+      <img loading="lazy" src="assets/offshore.webp" alt="">
+      <img loading="lazy" src="assets/island.webp" alt="">
+      <img loading="lazy" src="assets/desal.webp" alt="">
+    </div>
+    <div class="sea-stage">
+      <p class="label"><span data-en="Marine">海洋</span><b></b><span data-en="Power">Marine energy</span></p>
+      <div class="sea-panels" aria-live="polite">
+        <div id="sea-platform" role="tabpanel" aria-labelledby="pick-platform">
+          <h2 id="coast-title" data-en="Floating nuclear power">海上浮动核能</h2>
+          <p data-en="A moored nuclear power plant could supply electricity to islands, offshore facilities and coastal desalination plants.">我们正在探索将小型模块化反应堆部署于系泊平台，为海岛、海上设施与沿海淡化厂供电。</p>
+        </div>
+        <div id="sea-offshore" role="tabpanel" aria-labelledby="pick-offshore" hidden>
+          <h2 data-en="Offshore operations">海上油气</h2>
+          <p data-en="For offshore oil and gas facilities far from the grid, we are studying how a nearby floating plant could serve continuous power demand.">远离陆地电网的油气设施，如何持续获得电力？我们研究在作业区附近部署浮动电源的可行性。</p>
+        </div>
+        <div id="sea-island" role="tabpanel" aria-labelledby="pick-island" hidden>
+          <h2 data-en="Island power">海岛供能</h2>
+          <p data-en="An island needs power throughout the year. The challenge is to match the island’s changing demand while working alongside its existing generators and backup systems.">海岛用电随季节变化。浮动电源需要与岛上已有发电和备用系统协同，适应全年的负荷变化。</p>
+        </div>
+        <div id="sea-water" role="tabpanel" aria-labelledby="pick-water" hidden>
+          <h2 data-en="Desalination">海水淡化</h2>
+          <p data-en="Reverse osmosis plants need electricity to produce fresh water. We are exploring how a coastal plant and nearby customers could share a floating source of power.">海水淡化需要电力。我们探索由浮动电站为沿海淡化设施和周边用户共同供电，服务居民与工业用水。</p>
+        </div>
+      </div>
+      <button class="more" data-detail="sea-detail" aria-haspopup="dialog"><span data-en="Explore the platform">了解平台构想</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <div class="sea-bottom">
+      <div class="sea-tabs" role="tablist" aria-label="海上核能应用场景" data-name="Marine applications">
+        <button id="pick-platform" role="tab" aria-selected="true" aria-controls="sea-platform" data-en="Platform">平台构想</button>
+        <button id="pick-offshore" role="tab" aria-selected="false" aria-controls="sea-offshore" tabindex="-1" data-en="Oil &amp; gas">海上油气</button>
+        <button id="pick-island" role="tab" aria-selected="false" aria-controls="sea-island" tabindex="-1" data-en="Islands">海岛供能</button>
+        <button id="pick-water" role="tab" aria-selected="false" aria-controls="sea-water" tabindex="-1" data-en="Desalination">海水淡化</button>
+      </div>
+      <small data-en="Concept illustrations">应用场景示意图</small>
+    </div>
+  </section>
+  <section id="research" aria-labelledby="lab-heading">
+    <div class="lab-title">
+      <div><p class="label">Research</p><h2 id="lab-heading" data-en="Reactors and materials">堆型与材料研究</h2></div>
+      <p data-en="Reactor design and materials research go hand in hand. Our work on lithium and boron isotopes begins with the needs of each application.">反应堆的用途，决定它需要什么样的材料。我们从锂与硼的同位素入手，同步推进核素材料和堆型研发。</p>
+    </div>
+    <div class="lab-show">
+      <figure class="lab-art">
+        <div class="lab-image active" data-topic="heat"><svg id="warm" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+        <div class="lab-image" data-topic="flux"><svg id="cold" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+        <div class="lab-image"><img loading="lazy" src="assets/equipment.webp" alt="锂材料研发设施" data-alt="Lithium materials research equipment"></div>
+        <div class="lab-image"><img loading="lazy" src="assets/yichang.webp" alt="宜昌硼同位素项目" data-alt="Yichang boron isotope project"></div>
+        <figcaption aria-live="polite"><span data-en="Industrial heat · Artistic impression">工业热源 · 艺术示意</span><span hidden data-en="Neutron science · Artistic impression">中子科学 · 艺术示意</span><span hidden data-en="Shihezi, Xinjiang · Research equipment">新疆石河子 · 研发设备实拍</span><span hidden data-en="Yichang, Hubei · Facility rendering">湖北宜昌 · 基地规划效果图</span></figcaption>
+      </figure>
+      <div class="lab-list">
+        <article id="heat">
+          <h3><button aria-controls="heat-text" aria-expanded="true" aria-disabled="true"><span data-en="High-temperature reactor">熔盐高温堆</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+          <p id="heat-text" data-en="We are studying a reactor cooled by molten salt as a source of high-temperature heat for industrial steam, hydrogen production and electricity generation.">我们研究以熔盐为冷却剂的高温反应堆，探索用核热供应工业蒸汽、高温制氢和发电。</p>
+        </article>
+        <article id="high-flux">
+          <h3><button aria-controls="flux-text" aria-expanded="false"><span data-en="High-flux research reactor">正昕研究堆</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+          <p id="flux-text" hidden data-en="The proposed high-flux reactor would produce medical and industrial isotopes and help researchers test how materials respond to irradiation.">规划中的正昕堆是高通量研究堆，拟用于医用和工业同位素制备，以及材料在辐照环境下的性能研究。</p>
+        </article>
+        <article id="lithium">
+          <h3><button aria-controls="li-text" aria-expanded="false"><span data-en="Lithium isotopes">锂同位素材料</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+          <p id="li-text" hidden data-en="In Shihezi, Xinjiang, our pilot project focuses on lithium isotope materials for nuclear systems. We are exploring the use of lithium salts in reactor coolants.">在新疆石河子，团队开展锂同位素材料中试研究，关注锂盐在高温反应堆冷却介质中的应用。</p>
+        </article>
+        <article id="boron">
+          <h3><button aria-controls="b-text" aria-expanded="false"><span data-en="Boron isotopes">硼同位素材料</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+          <p id="b-text" hidden data-en="Our Yichang project in Hubei focuses on boron isotopes. Boron-10 absorbs neutrons, a property used in reactor control materials and neutron capture therapy research.">湖北宜昌项目聚焦硼同位素材料。硼-10 吸收中子的特性在反应堆控制材料和硼中子俘获治疗研究中都有应用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="about" aria-labelledby="about-heading">
+    <div class="about-story">
+      <div>
+        <p class="label" data-en="Sino-Power">DASIC LAB · SINO-POWER</p>
+        <h2 id="about-heading" data-en="About us">关于正昕与金潮</h2>
+      </div>
+      <div>
+        <p data-en="What should a reactor do for the people who use it?">用户需要什么样的反应堆？</p>
+        <p data-en="Based in Shanghai, Sino-Power develops advanced reactor concepts and isotope materials. We work with medical researchers, industrial operators and engineering teams to define the requirements for each project.">正昕实验室与金潮核能共同研发先进反应堆与关键核素材料。我们与医学研究人员、工业用户和工程团队一起确定反应堆的设计需求。</p>
+        <p data-en="In September 2026, we signed a three-year agreement with the Nuclear Power Institute of China on technical consulting and joint research.">2026 年 9 月，金潮核能与中国核动力研究设计院签订为期三年的先进核能技术咨询与联合创新服务合同。</p>
+        <button data-book class="more"><span data-en="Read our company profile">在线阅读公司画册</span><svg aria-hidden="true"><use href="#pages"/></svg></button>
+      </div>
+    </div>
+    <button class="volume" data-book aria-label="打开公司画册" data-name="Open the company profile">
+      <span class="leaves"><img draggable="false" loading="lazy" class="paper-a" src="assets/book/zh-08.webp" alt=""><img draggable="false" loading="lazy" class="paper-b" src="assets/book/zh-04.webp" alt=""><img draggable="false" loading="lazy" class="paper-c" src="assets/book/zh-01.webp" alt=""></span>
+      <span class="volume-mark"><span data-en="Company profile">金潮核能公司画册</span><span data-en="10 pages">共 10 页</span></span>
+    </button>
+  </section>
+</main>
+<footer id="contact">
+  <img loading="lazy" class="wake" src="assets/wake.webp" width="1672" height="941" alt="">
+  <div class="contact-top">
+    <h2 data-en="Contact us">联系我们</h2>
+    <div class="contact-mail">
+      <a href="mailto:guangchun.zhang@jcnuclear.com">guangchun.zhang@jcnuclear.com</a>
+      <button type="button" class="mail-copy" aria-label="复制联系邮箱" data-name="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg><span class="copied" role="status"></span></button>
+    </div>
+  </div>
+  <div class="address-book">
+    <div class="location" data-zh-only>
+      <img class="lab-logo" src="assets/dasic-lab-white.svg" width="1313" height="418" alt="正昕实验室 DASIC LAB">
+      <address><b>正昕实验室</b><span class="street"><span>深圳市宝安区</span><span>新安街道兴东社区</span><span>雪花路 5 号</span> <span>润智研发中心 2 栋 1401</span></span></address>
+    </div>
+    <div class="location">
+      <a href="#home" class="d-logo"><img src="assets/logo_white.png" alt="金潮核能 SINO-POWER" width="900" height="332"></a>
+      <address><b data-en="Shanghai headquarters">上海总部</b><span class="street"><span data-en="Unit 05B, 15F, ">上海市虹口区</span><span data-en="558 East Daming Road, ">东大名路558号</span><span data-en="Hongkou District, Shanghai, China">15层05B单元</span></span></address>
+    </div>
+  </div>
+  <div class="bottom"><small data-en="© 2026 SINO-POWER">© 2026 金潮先进核能技术开发（厦门）有限公司</small><button data-book data-en="Company profile">公司画册</button><a href="#home" data-en="Back to top">回到开场</a></div>
+</footer>
+<dialog id="nav-sheet" aria-label="网站目录" data-name="Menu">
+  <div class="menu-tools"><button class="motion" data-en="Pause motion">暂停动效</button><button class="dismiss" autofocus aria-label="关闭菜单" data-name="Close menu"><svg><use href="#cross"/></svg></button></div>
+  <nav>
+    <a href="#home"><span data-en="Home">开场</span><small data-en="SINO-POWER">DASIC LAB · SINO-POWER</small></a>
+    <a href="#zhurong"><span data-en="Zhurong">祝融堆</span><small data-en="Life">生命</small></a>
+    <a href="#xinghuo"><span data-en="Xinghuo">星火堆</span><small data-en="Deep Earth">深地</small></a>
+    <a href="#yulong"><span data-en="Yulong">玉龙堆</span><small data-en="Space">星辰</small></a>
+    <a href="#marine"><span data-en="Marine power">海上核能</span><small data-en="Floating platform">浮动平台</small></a>
+    <a href="#research"><span data-en="Research">技术研究</span><small data-en="Reactors &amp; isotopes">堆型与材料</small></a>
+    <a href="#about"><span data-en="About us">关于正昕与金潮</span></a>
+    <a href="#contact"><span data-en="Contact">联系我们</span></a>
+  </nav>
+  <button class="menu-book" data-book><svg aria-hidden="true"><use href="#pages"/></svg><span data-en="Company profile">公司画册</span></button>
+  <button data-film class="watch"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-en="Watch Yulong-100">观看玉龙-100</span><time datetime="PT1M25S">01:25</time></button>
+</dialog>
+<dialog class="study" id="zr" aria-labelledby="zr-name">
+  <button class="dismiss" autofocus data-name="Close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+  <figure>
+    <img loading="lazy" src="assets/campus.webp" alt="祝融研究设施入口效果图" data-alt="Rendering of Zhurong's research facility">
+    <figcaption data-en="Zhurong facility · Concept rendering">祝融堆研究设施 · 规划效果图</figcaption>
+  </figure>
+  <div>
+    <p class="label">Zhurong</p><h2 id="zr-name" data-en="Zhurong">祝融堆</h2>
+    <h3 data-en="Neutrons in medical research">中子与核医疗研究</h3>
+    <p data-en="Boron neutron capture therapy (BNCT) research brings together two inputs, a boron compound and a neutron beam. Zhurong focuses on the neutron source and the conditions researchers need for their experiments.">硼中子俘获治疗研究需要含硼化合物和中子束。祝融堆项目关注其中的中子源，以及开展相关实验所需的条件。</p>
+    <p data-en="As a proposed multipurpose research reactor, Zhurong would also support neutron radiography, neutron activation analysis and trial isotope production.">作为多功能科研实验堆，祝融堆还计划支持中子照相、中子活化分析与同位素试制。</p>
+    <p class="milestone" data-en="In November 2026, the team completed the initial project proposal for Hengyang, Hunan.">2026 年 11 月，项目团队完成湖南衡阳项目初版建议书。</p>
+  </div>
+  <figure><img loading="lazy" src="assets/source.webp" alt="中子束出束口" data-alt="Neutron beam port"><figcaption data-en="BNCT beam port · Concept rendering">BNCT 出束口 · 概念效果图</figcaption></figure>
+</dialog>
+<dialog class="study" id="xh" aria-labelledby="xh-name">
+  <button class="dismiss" autofocus data-name="Close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+  <figure><img loading="lazy" src="assets/xinghuo.webp" alt="山间的抽油机" data-alt="Pumpjacks in a mountainous landscape"><figcaption data-en="Heavy oil recovery · Concept illustration">稠油热采 · 应用场景示意图</figcaption></figure>
+  <div>
+    <p class="label">Xinghuo</p><h2 id="xh-name" data-en="Xinghuo">星火堆</h2>
+    <h3 data-en="A heat source closer to where it is needed">从地面供汽到深地供热</h3>
+    <p data-en="Steam transfers heat to heavy oil, helping it flow. When steam travels from the surface to a deep reservoir, some of that heat is lost along the way.">蒸汽把热量传给稠油，让它更容易流动。对深层油藏而言，蒸汽从地面输送到地下，沿途会损失一部分热量。</p>
+    <p data-en="Xinghuo is a research project exploring subsurface nuclear heat. Its central question is whether placing the heat source closer to the reservoir could reduce losses and provide a steady steam supply.">星火堆研究将核热源布置在靠近油藏的位置，探索能否缩短热量输送距离，减少沿途损失，持续为稠油热采供汽。</p>
+    <p class="milestone" data-en="In November 2026, the Xinghuo project team signed cooperation agreements with Tuha Oilfield in Xinjiang to study this approach.">2026 年 11 月，项目团队与新疆吐哈油田签署合作协议，共同研究深地核热在稠油热采中的应用。</p>
+  </div>
+</dialog>
+<dialog class="study" id="yl" aria-labelledby="yl-name">
+  <button class="dismiss" autofocus data-name="Close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+  <figure><img loading="lazy" src="assets/yulong.webp" alt="玉龙-100 航天器影片画面" data-alt="Yulong-100 spacecraft in the film"><figcaption data-en="Yulong-100 · Still from the concept film">玉龙-100 · 概念片画面</figcaption></figure>
+  <div>
+    <p class="label">Yulong</p><h2 id="yl-name" data-en="Yulong">玉龙堆</h2>
+    <h3 data-en="Nuclear electric propulsion">空间核电推进平台</h3>
+    <p data-en="In the Yulong-100 concept, a reactor supplies heat for electricity generation. The spacecraft shares that electricity between onboard equipment and electric thrusters.">在玉龙-100 的初步设计中，反应堆提供热量，发电系统把热量转化为电能。这些电力既可供舱内设备使用，也可驱动电推进系统。</p>
+    <p data-en="The film follows the proposed system from its power source to the thrusters. Its final scene reimagines the exhaust plume as a dragon over Earth. The design remains subject to engineering validation.">影片沿着这条能量转换路径，从电源拍到推进器。结尾，推进器的尾焰在地球上空化作一条玉龙。画面为概念演示，工程方案尚待验证。</p>
+    <button data-film class="watch"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-en="Watch Yulong-100">观看玉龙-100</span><time datetime="PT1M25S">01:25</time></button>
+  </div>
+</dialog>
+<dialog class="study" id="sea-detail" aria-labelledby="sea-name">
+  <button class="dismiss" autofocus data-name="Close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+  <figure><img loading="lazy" src="assets/cover.webp" alt="系泊浮动核动力平台概念图" data-alt="Concept of a moored nuclear power platform"><figcaption data-en="Floating power platform · Concept rendering">浮动核动力平台 · 概念效果图</figcaption></figure>
+  <div>
+    <p class="label">Marine energy</p><h2 id="sea-name" data-en="Floating nuclear power">海上浮动核能</h2>
+    <h3 data-en="A design for local conditions">面向当地需求的设计</h3>
+    <p data-en="Our starting point is the technology behind Huakun One, developed by China General Nuclear Power Group (CGN). We plan to adapt and optimise the platform for local marine conditions, shore infrastructure and customer demand.">金潮核能以中广核研发的“华鲲一号”技术为基础，计划根据当地海况、岸基保障条件和用户需求，进一步优化浮动核动力平台设计。</p>
+    <p data-en="We are interested in working with utilities and industrial partners in the Gulf to explore offshore power, island electricity and desalination. The platform is at the concept stage.">我们希望与海湾地区的公用事业机构和工业用户共同探索海上油气供电、海岛供能和海水淡化等应用。平台尚处于方案研究阶段。</p>
+    <button class="more" data-book data-page="8"><span data-en="Read the marine chapter">阅读画册海上能源篇</span><svg aria-hidden="true"><use href="#pages"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
