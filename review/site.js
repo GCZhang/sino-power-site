@@ -42,18 +42,51 @@
   }
   function zoomLabel(btn){
     const zoomed=btn.getAttribute('aria-pressed')==='true';
-    btn.querySelector('span').textContent=english?(zoomed?'Fit diagram':'Enlarge'):(zoomed?'适应屏幕':'放大查看');
+    btn.querySelector('span').textContent=english?(zoomed?'Fit view':'Enlarge'):(zoomed?'适应屏幕':'放大查看');
   }
   all('.zoom-drawing').forEach(btn=>{
     const area=btn.closest('figure').querySelector('.drawing');
-    const toggle=()=>{
-      const on=area.classList.toggle('zoomed');
+    const views=btn.closest('figure').querySelectorAll('[data-view]');
+    const centreX=area.id==='xinghuo-drawing' ? .4 : .5;
+    const zoom=(on,x=centreX,y=.5)=>{
+      area.classList.toggle('zoomed',on);
       btn.setAttribute('aria-pressed',String(on));zoomLabel(btn);
-      area.scrollLeft=(area.scrollWidth-area.clientWidth)*.43;
-      area.scrollTop=(area.scrollHeight-area.clientHeight)*.42;
+      area.scrollLeft=on?area.scrollWidth*x-area.clientWidth/2:0;
+      area.scrollTop=on?area.scrollHeight*y-area.clientHeight/2:0;
     };
+    const toggle=()=>zoom(!area.classList.contains('zoomed'));
+    views.forEach(view=>view.addEventListener('click',()=>{
+      if(view.getAttribute('aria-pressed')==='true')return;
+      zoom(false);
+      views.forEach(v=>{
+        v.setAttribute('aria-pressed',String(v===view));
+        area.querySelector('.'+v.dataset.view).hidden=v!==view;
+      });
+    }));
     btn.addEventListener('click',toggle);
-    area.addEventListener('click',toggle);
+    // Touch uses native scrolling. On desktop the enlarged image is also draggable.
+    let drag=null,moved=false;
+    area.addEventListener('pointerdown',e=>{
+      moved=false;
+      if(e.button!==0||e.pointerType!=='mouse'||!area.classList.contains('zoomed'))return;
+      area.setPointerCapture(e.pointerId);
+      drag={x:e.clientX,y:e.clientY,left:area.scrollLeft,top:area.scrollTop};
+    });
+    area.addEventListener('pointermove',e=>{
+      if(!drag)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!moved&&Math.hypot(dx,dy)<4)return;
+      moved=true;
+      area.classList.add('dragging');
+      area.scrollTo(drag.left-dx,drag.top-dy);
+    });
+    area.addEventListener('lostpointercapture',()=>{drag=null;area.classList.remove('dragging')});
+    area.addEventListener('click',e=>{
+      if(moved)return;
+      if(!e.detail||area.classList.contains('zoomed'))return toggle();
+      const box=area.getBoundingClientRect();
+      zoom(true,(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
+    });
     area.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '||(e.key==='Escape'&&area.classList.contains('zoomed'))){e.preventDefault();toggle()}
     });
@@ -205,6 +238,10 @@
     if(!target)return;
     if(link.closest('dialog'))link.closest('dialog').close();
     if(target.id==='marine')sea(0);
+    if(target.matches('.overview')){
+      target.querySelector('[data-view="render"][aria-pressed="false"]')?.click();
+      target.querySelector('.zoom-drawing[aria-pressed="true"]')?.click();
+    }
     // An initial deep link must land immediately. Animate only visitor-initiated jumps.
     event.preventDefault();
     if(online && location.hash!==link.hash) history.pushState(null,'',link.hash);
