@@ -11,10 +11,11 @@
     chapters:[[0,'玉龙概览','Overview'],[21,'空间电源','Space power'],[51.67,'推进点火','Ignition'],[69,'在轨飞行','In orbit']]
   },{
     id:'zhurong-player', hash:'#zhurong-film', selector:'[data-film="zhurong"]',
-    title:['祝融科研实验堆宣传片节选','Zhurong research reactor · Film excerpt'],
-    duration:'01:00', poster:'assets/zhurong/poster.jpg', file:'assets/zhurong/overview.m3u8',
-    tracks:[['zh','中文','assets/zhurong/zh.vtt'],['en','English','assets/zhurong/en.vtt']],
-    chapters:[[0,'祝融传说','The legend'],[22.6,'从火到光','Fire and light'],[31.96,'医学研究','Research'],[46.88,'生命与健康','Health']]
+    title:['祝融科研实验堆宣传片','Zhurong research reactor · Project film'],
+    duration:'02:51', poster:'assets/zhurong/v7/poster.jpg', file:'assets/zhurong/v7/main.m3u8',
+    // V7 already has Chinese captions in the picture.
+    tracks:[['en','English','assets/zhurong/v7/en.vtt']],
+    chapters:[[0,'祝融传说','The legend'],[22.84,'南岳祈愿','Pilgrimage'],[63.56,'时代背景','History'],[86.12,'医学研究','Research'],[129.16,'项目概况','The project'],[153.68,'一机四用','Four uses']]
   }];
   programmes.forEach(mount);
   function mount(config){
@@ -87,7 +88,7 @@
       video.setAttribute('aria-label', config.title[en?1:0]);
       list.setAttribute('aria-label', en ? 'Film chapters' : '影片章节');
       chapterButtons.forEach((b,i) => b.lastChild.textContent = chapters[i][en ? 2 : 1]);
-      find('.film-footnote span').textContent = z ? (en?'Excerpt from the concept film. The reactor is a proposed research facility.':'概念演示。祝融科研实验堆尚在规划阶段。') : en ? 'Preliminary design. Earth textures adapted from' : '初步设计。地球纹理经投影、合成及调色，素材来自';
+      find('.film-footnote span').textContent = z ? (en?'This October 2026 film reflects an earlier proposal. The site, partners and schedule may change.':'本片制作于 2026 年 10 月，展示早期方案。选址、合作单位及建设安排以最新公布的信息为准。') : en ? 'Preliminary design. Earth textures adapted from' : '初步设计。地球纹理经投影、合成及调色，素材来自';
       for(const track of tracks){
         const active=track.srclang===(en?'en':'zh');
         track.default=active;

@@ -80,3 +80,15 @@
 }
 @media(prefers-reduced-motion:reduce){.inline-film *{transition:none!important}}
 .archive-film{margin:2rem auto;padding:clamp(12px,2vw,26px);background:#061119;border-radius:20px}
+/* Zhurong V7 chapters */
+#zhurong-player .film-chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+#zhurong-player .film-chapters button{gap:.65em}
+#zhurong-player .film-footnote{line-height:1.65;text-wrap:pretty}
+@media(max-width:1200px),(max-height:780px){
+  #zhurong-player .film-chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .9rem}
+  #zhurong-player .film-chapters button{min-height:46px}
+}
+@media(max-width:680px),(max-height:530px) and (orientation:landscape){
+  #zhurong-player .film-chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .6rem}
+  #zhurong-player .film-chapters button{flex-direction:column;gap:3px;white-space:normal;align-items:flex-start}
+}
