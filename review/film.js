@@ -12,10 +12,10 @@
   },{
     id:'zhurong-player', hash:'#zhurong-film', selector:'[data-film="zhurong"]',
     title:['祝融科研实验堆宣传片','Zhurong research reactor · Project film'],
-    duration:'02:51', poster:'assets/zhurong/v7/poster.jpg', file:'assets/zhurong/v7/main.m3u8',
+    duration:'02:09', poster:'assets/zhurong/v7/poster.jpg', file:'assets/zhurong/v7/feature.m3u8',
     // V7 already has Chinese captions in the picture.
-    tracks:[['en','English','assets/zhurong/v7/en.vtt']],
-    chapters:[[0,'祝融传说','The legend'],[22.84,'南岳祈愿','Pilgrimage'],[63.56,'时代背景','History'],[86.12,'医学研究','Research'],[129.16,'项目概况','The project'],[153.68,'一机四用','Four uses']]
+    tracks:[['en','English','assets/zhurong/v7/feature.en.vtt']],
+    chapters:[[0,'祝融传说','The legend'],[22.84,'南岳祈愿','Pilgrimage'],[63.56,'时代背景','History'],[86.12,'医学研究','Research']]
   }];
   programmes.forEach(mount);
   function mount(config){
@@ -88,7 +88,7 @@
       video.setAttribute('aria-label', config.title[en?1:0]);
       list.setAttribute('aria-label', en ? 'Film chapters' : '影片章节');
       chapterButtons.forEach((b,i) => b.lastChild.textContent = chapters[i][en ? 2 : 1]);
-      find('.film-footnote span').textContent = z ? (en?'This October 2026 film reflects an earlier proposal. The site, partners and schedule may change.':'本片制作于 2026 年 10 月，展示早期方案。选址、合作单位及建设安排以最新公布的信息为准。') : en ? 'Preliminary design. Earth textures adapted from' : '初步设计。地球纹理经投影、合成及调色，素材来自';
+      find('.film-footnote span').textContent = z ? (en?'This film illustrates a proposed research reactor. The facilities and research scenes are conceptual.':'祝融科研实验堆尚在规划阶段，片中设施及研究场景为概念演示。') : en ? 'Preliminary design. Earth textures adapted from' : '初步设计。地球纹理经投影、合成及调色，素材来自';
       for(const track of tracks){
         const active=track.srclang===(en?'en':'zh');
         track.default=active;
